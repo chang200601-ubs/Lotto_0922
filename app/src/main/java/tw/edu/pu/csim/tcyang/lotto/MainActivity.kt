@@ -64,8 +64,22 @@ fun Play(modifier: Modifier = Modifier) {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
+        // Here we apply the new functionality to this Text composable
         Text(
-            text = "樂透數字(1-100)為 $lucky"
+            text = "樂透數字(1-100)為 $lucky",
+            modifier = Modifier
+                .pointerInput(Unit) {
+                    detectTapGestures(
+                        onPress = { // Short press to decrement
+                            lucky--
+                            Toast.makeText(context, "數字減少: $lucky", Toast.LENGTH_SHORT).show()
+                        },
+                        onLongPress = { // Long press to increment
+                            lucky++
+                            Toast.makeText(context, "數字增加: $lucky", Toast.LENGTH_SHORT).show()
+                        }
+                    )
+                }
         )
 
         Button(
@@ -75,5 +89,4 @@ fun Play(modifier: Modifier = Modifier) {
         }
         Text("陳若綺共同編輯程式")
     }
-
 }
