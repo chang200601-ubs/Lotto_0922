@@ -6,6 +6,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -21,10 +22,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import tw.edu.pu.csim.tcyang.lotto.ui.theme.LottoTheme
-
-import androidx.compose.runtime.setValue // 引入 setValue
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
-
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -44,20 +44,26 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun Play(modifier: Modifier = Modifier) {
-    //var lucky = (1..100).random()
     var lucky by remember {
         mutableStateOf((1..100).random())
     }
     val context = LocalContext.current
 
-    Column (modifier = modifier
-        .fillMaxSize()
-        .clickable { // <-- 新增 clickable modifier
-            Toast.makeText(context, "螢幕觸控(張伊傑)", Toast.LENGTH_SHORT).show()
-        },
+    Column(
+        modifier = modifier
+            .fillMaxSize()
+            .pointerInput(Unit) {
+                detectTapGestures(
+                    onPress = { offset ->
+                        val x = offset.x.toInt()
+                        val y = offset.y.toInt()
+                        Toast.makeText(context, "螢幕觸控: X=$x, Y=$y", Toast.LENGTH_SHORT).show()
+                    }
+                )
+            },
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
-        ){
+    ) {
         Text(
             text = "樂透數字(1-100)為 $lucky"
         )
@@ -67,8 +73,7 @@ fun Play(modifier: Modifier = Modifier) {
         ) {
             Text("重新產生樂透碼")
         }
+        Text("陳若綺共同編輯程式")
     }
-    Text("陳若綺共同編輯程式")
-
 
 }
