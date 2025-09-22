@@ -68,7 +68,7 @@ fun Play(modifier: Modifier = Modifier) {
             Text("重新產生樂透碼")
         }
     }
-
+    Text("陳若綺共同編輯程式")
 
 
 }
